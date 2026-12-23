@@ -1,9 +1,13 @@
 <?php
-require("config/db.php");
-$sql="select t.date_operation , t.description , t.montabt,c.type, c.nom as categorie  from transactions t join categories c on t.id_categorie=c.id 
-     ORDER BY t.date_transaction DESC, t.id DESC ";
-$reponse= $pdo->query($sql);
-$transactions=$reponse->fetchAll();
+require 'config/db.php';
+
+$stmt = $pdo->query(
+    'SELECT t.date_transaction, t.description, t.montant, t.type, c.nom AS categorie
+     FROM transactions t
+     JOIN categories c ON c.id = t.categorie_id
+     ORDER BY t.date_transaction DESC, t.id DESC'
+);
+$transactions = $stmt->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
