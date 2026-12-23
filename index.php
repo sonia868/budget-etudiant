@@ -2,10 +2,10 @@
 require 'config/db.php';
 
 $stmt = $pdo->query(
-    'SELECT t.date_transaction, t.description, t.montant, t.type, c.nom AS categorie
+    'SELECT t.date_operation, t.description, t.montant, c.type, c.nom AS categorie
      FROM transactions t
-     JOIN categories c ON c.id = t.categorie_id
-     ORDER BY t.date_transaction DESC, t.id DESC'
+     JOIN categories c ON c.id = t.id_categorie
+     ORDER BY t.date_operation DESC, t.id DESC'
 );
 $transactions = $stmt->fetchAll();
 ?>
@@ -18,7 +18,7 @@ $transactions = $stmt->fetchAll();
 <body>
     <h1>Mes transactions</h1>
     <p>
-        <a href="ajouter_tansaction.php">+ Ajouter une transaction</a>
+        <a href="ajouter_transaction.php">+ Ajouter une transaction</a>
     </p>
 
     <?php if (empty($transactions)): ?>
@@ -33,7 +33,7 @@ $transactions = $stmt->fetchAll();
             </tr>
             <?php foreach ($transactions as $t): ?>
                 <tr>
-                    <td><?= htmlspecialchars($t['date_transaction']) ?></td>
+                    <td><?= htmlspecialchars($t['date_operation']) ?></td>
                     <td><?= htmlspecialchars($t['description']) ?></td>
                     <td><?= htmlspecialchars($t['categorie']) ?></td>
                     <td>
