@@ -44,5 +44,6 @@ $transactions = $stmt->fetchAll();
             <?php endforeach; ?>
         </table>
     <?php endif; ?>
+    <p><a href="totaux.php">Voir les totaux</a></p>
 </body>
 </html>
