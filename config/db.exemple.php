@@ -1,6 +1,6 @@
 <?php
 $host = 'localhost';
-$dbname = 'budget_etudiant';
+$dbname = 'budget';
 $user = 'root';
 $pass = '';
 
